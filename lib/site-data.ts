@@ -36,6 +36,18 @@ export type Service = {
   detail: string;
 };
 
+export type PortfolioVideo = {
+  /** Where the video is hosted. */
+  platform: "youtube" | "instagram";
+  /**
+   * The video ID from its link, e.g. youtube.com/watch?v=<ID>, youtube.com/shorts/<ID>,
+   * youtu.be/<ID> or instagram.com/reel/<ID>/.
+   */
+  id: string;
+  /** "vertical" for reels/shorts (9:16), "horizontal" for regular 16:9 videos. */
+  orientation: "vertical" | "horizontal";
+};
+
 export type PortfolioProject = {
   title: string;
   type: string;
@@ -45,6 +57,8 @@ export type PortfolioProject = {
   logoLabel: string;
   url?: string;
   status?: string;
+  /** Set for video editing work: the card opens a popup player instead of a live link. */
+  video?: PortfolioVideo;
   description: string;
   features: string[];
   gradient: string;
@@ -195,13 +209,39 @@ export const portfolio: PortfolioProject[] = [
     gradient: "from-rose-300 via-fuchsia-700 to-slate-950"
   },
   {
-    title: "Mr. Fish Kitchen",
-    type: "Mobile App",
+    title: "Auto Rental Manager",
+    type: "Fleet & Rental Management Software",
+    category: "Web App",
+    image: "/portfolio/auto-rental-manager.webp",
+    logoLabel: "ARM",
+    url: "https://arms-staging-lup4.onrender.com/",
+    description:
+      "Rental operations system for Saravana Transport that tracks every driver, auto and rupee in one place, with WhatsApp pay requests and owner-approved payments.",
+    features: ["WhatsApp pay requests", "Owner approvals", "Missed-rent follow-up"],
+    gradient: "from-amber-300 via-blue-800 to-slate-950"
+  },
+  {
+    title: "Barzel Tasks",
+    type: "Shop-Floor Task Management",
+    category: "Web App",
+    image: "/portfolio/barzel-tasks.webp",
+    logoLabel: "BT",
+    url: "https://barzel-task-demo.onrender.com/",
+    description:
+      "Daily shift-check system for Barzel Engineering: staff fill tasks on the phone, Team Leaders review them, and managers see the whole plant at a glance.",
+    features: ["Mobile-first checklists", "Works offline", "Full audit trail"],
+    gradient: "from-sky-400 via-slate-700 to-slate-950"
+  },
+  {
+    title: "Roshni Seafood Kitchen",
+    type: "Food Ordering App",
     category: "Mobile App",
-    logoLabel: "MF",
-    status: "Coming Soon",
-    description: "A seamless food ordering experience for a local kitchen brand. Launching soon.",
-    features: ["Food ordering", "Mobile-first UX", "Kitchen workflow"],
+    image: "/portfolio/roshni-seafood-kitchen.webp",
+    logoLabel: "RSK",
+    url: "https://mrfish-app.pk-karthik2020.workers.dev/#/home",
+    description:
+      "Seafood ordering app taking customers from the fish mart to their table: browse family meal packs and categories, save favourites, and track orders.",
+    features: ["Menu & meal packs", "Delivery address", "Order tracking"],
     gradient: "from-orange-300 via-rose-500 to-slate-950"
   }
 ];

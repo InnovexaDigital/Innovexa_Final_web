@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "images.unsplash.com"
+      },
+      {
+        // YouTube video thumbnails for the portfolio's video editing cards.
+        protocol: "https",
+        hostname: "i.ytimg.com"
       }
     ]
   },
