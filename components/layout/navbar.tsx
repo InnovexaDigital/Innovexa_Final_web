@@ -20,14 +20,21 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      const offset = window.scrollY + 140;
+      // Highlight the section that crosses a line 40% down the viewport, so the pill follows
+      // what the visitor is reading rather than only switching once a section reaches the navbar.
+      // getBoundingClientRect is page-relative; offsetTop is not when a section has a positioned ancestor.
+      const probe = window.innerHeight * 0.4;
       let current = "Home";
 
       anchors.forEach(({ item, selector }) => {
         const section = document.querySelector<HTMLElement>(selector);
         if (!section) return;
-        if (section.offsetTop <= offset) current = item;
+        if (section.getBoundingClientRect().top <= probe) current = item;
       });
+
+      // At the very bottom the last section may never reach the probe line.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) current = anchors[anchors.length - 1].item;
 
       setActiveItem(current);
       setScrolled(window.scrollY > 24);
