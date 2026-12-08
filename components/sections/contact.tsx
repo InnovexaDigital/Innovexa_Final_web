@@ -115,7 +115,7 @@ export function Contact() {
             <div className="mt-7 grid grid-cols-2 gap-3 text-left">
               {[
                 { value: "24h", label: "First response time" },
-                { value: "6", label: "Projects Delivered" },
+                { value: "8", label: "Projects Delivered" },
                 { value: "96%", label: "Client satisfaction" },
                 { value: "End-to-end", label: "Strategy to deployment" }
               ].map((item) => (

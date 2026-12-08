@@ -115,15 +115,15 @@ export const company = {
 export const navItems = ["Home", "Services", "Portfolio", "About", "Contact"];
 
 export const heroMetrics = [
-  { label: "Projects Delivered", value: "6" },
-  { label: "Happy Clients", value: "3" },
+  { label: "Projects Delivered", value: "8" },
+  { label: "Happy Clients", value: "6" },
   { label: "Client Satisfaction", value: "96%" },
   { label: "Avg. Response", value: "24h" }
 ];
 
 export const stats: TrustStat[] = [
-  { label: "Projects Delivered", value: 6, suffix: "", icon: Rocket },
-  { label: "Happy Clients", value: 3, suffix: "", icon: Users },
+  { label: "Projects Delivered", value: 8, suffix: "", icon: Rocket },
+  { label: "Happy Clients", value: 6, suffix: "", icon: Users },
   { label: "Client Satisfaction", value: 96, suffix: "%", icon: BadgeCheck },
   { label: "Avg. Response", value: 24, suffix: "h", icon: Clock }
 ];

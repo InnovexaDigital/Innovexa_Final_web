@@ -8,7 +8,7 @@ import { SectionHeading } from "@/components/common/section-heading";
 import { useCountUp } from "@/hooks/use-count-up";
 
 const proofStats = [
-  { end: 3, suffix: "+", label: "Happy Clients" },
+  { end: 6, suffix: "+", label: "Happy Clients" },
   { end: 5, suffix: "+", label: "Industries Served" },
   { end: 96, suffix: "%", label: "Client Satisfaction" }
 ];
